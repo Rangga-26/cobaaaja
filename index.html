@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HMGF UGM - Himpunan Mahasiswa Geofisika</title>
+  
+  <!-- Import Google Fonts: Plus Jakarta Sans & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* =========================================================
+       1. CORE SYSTEM & VARIABLES
+       ========================================================= */
+    :root {
+      --bg-dark: #030712;
+      --card-bg: rgba(12, 20, 42, 0.45);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --card-inner: linear-gradient(180deg, #131d3b 0%, #080f24 100%);
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Cormorant Garamond', serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =========================================================
+       2. SVG NEON WAVE & GLOW BACKGROUND (DETAIL UTAMA DESAIN)
+       ========================================================= */
+    .bg-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glow-overlay {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.35;
+    }
+
+    .glow-top-right {
+      top: -100px;
+      right: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #e11d48, #9333ea, transparent 70%);
+    }
+
+    .glow-mid-left {
+      top: 700px;
+      left: -150px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, #ea580c, #dc2626, transparent 70%);
+    }
+
+    .glow-bottom-right {
+      top: 1400px;
+      right: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #f97316, #7e22ce, transparent 70%);
+    }
+
+    .svg-ribbon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2200px;
+      opacity: 0.6;
+    }
+
+    /* =========================================================
+       3. NAVBAR
+       ========================================================= */
+    .navbar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 7%;
+      background: rgba(3, 7, 18, 0.4);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-item {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s;
+    }
+
+    .nav-item:hover {
+      color: #ffffff;
+    }
+
+    .chevron-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      opacity: 0.8;
+    }
+
+    /* =========================================================
+       4. HERO SECTION
+       ========================================================= */
+    .hero {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 90px 20px 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Frame ganda tipis pada badge "HIMPUNAN MAHASISWA" */
+    .hero-badge-container {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px;
+      border-radius: 6px;
+      margin-bottom: 25px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .hero-badge-inner {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 22px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .hero-main-title {
+      font-size: 4.8rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 30%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      letter-spacing: 5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.5rem;
+      color: #cbd5e1;
+      margin-bottom: 45px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 24px;
+    }
+
+    .btn-oval {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 12px 38px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-oval:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.7);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.2);
+    }
+
+    /* =========================================================
+       5. CONTENT SECTIONS & SPARKLE titling
+       ========================================================= */
+    .content-section {
+      position: relative;
+      z-index: 5;
+      max-width: 1180px;
+      margin: 0 auto 110px;
+      padding: 0 24px;
+    }
+
+    /* Judul Bagian dengan Sparkle 4 Sudut */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 16px;
+      font-size: 3.5rem;
+      margin-bottom: 35px;
+      position: relative;
+    }
+
+    .text-sans-bold {
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: #ffffff;
+    }
+
+    .text-serif-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      position: relative;
+      color: #ffffff;
+    }
+
+    /* SVG 4-Point Star Sparkle */
+    .sparkle-icon {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      fill: #ffffff;
+      filter: drop-shadow(0 0 8px #38bdf8) drop-shadow(0 0 15px #ffffff);
+    }
+
+    .sparkle-top-right {
+      top: -5px;
+      right: -28px;
+    }
+
+    .sparkle-top-left {
+      top: -5px;
+      left: -28px;
+    }
+
+    /* Glass Container Wrapper */
+    .glass-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 36px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* Card Item (Representasi Konten / Post) */
+    .card-item {
+      background: var(--card-inner);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      height: 250px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 65%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .card-item:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      color: #e2e8f0;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* =========================================================
+       6. FOOTER SECTION
+       ========================================================= */
+    .footer {
+      position: relative;
+      z-index: 5;
+      background: #02050e;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 36px 36px 0 0;
+      padding: 70px 8% 30px;
+      margin-top: 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2.2fr repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .footer-brand-name {
+      font-weight: 800;
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    .footer-brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .footer-address {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      max-width: 300px;
+    }
+
+    .social-icons-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: #ffffff;
+      transition: all 0.3s;
+    }
+
+    .social-btn:hover {
+      background: #ffffff;
+      color: var(--bg-dark);
+      transform: scale(1.1);
+    }
+
+    .footer-column-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      color: #ffffff;
+    }
+
+    .footer-links-list {
+      list-style: none;
+    }
+
+    .footer-links-list li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links-list a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links-list a:hover {
+      color: #ffffff;
+    }
+
+    /* Line & Cabinet Bottom Bar */
+    .footer-bottom-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .cabinet-badge-icon {
+      width: 22px;
+      height: 22px;
+      background: #ffffff;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #030712;
+      font-weight: 900;
+      font-size: 10px;
+    }
+
+    /* =========================================================
+       7. RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 992px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-main-title {
+        font-size: 3.2rem;
+      }
+      .section-header {
+        font-size: 2.6rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background SVG Ribbon & Ambient Glows -->
+  <div class="bg-canvas">
+    <div class="glow-overlay glow-top-right"></div>
+    <div class="glow-overlay glow-mid-left"></div>
+    <div class="glow-overlay glow-bottom-right"></div>
+
+    <!-- Vector Tube Wave/Ribbon (Magenta, Orange, Pink) -->
+    <svg class="svg-ribbon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2200" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ec4899" stop-opacity="0.8"/>
+          <stop offset="35%" stop-color="#a855f7" stop-opacity="0.6"/>
+          <stop offset="70%" stop-color="#f97316" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#ef4444" stop-opacity="0.5"/>
+        </linearGradient>
+        <filter id="blurGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="40" />
+        </filter>
+      </defs>
+
+      <!-- Wave path berpendar -->
+      <path d="M 900,-50 C 1300,300 1100,700 600,900 C 100,1100 200,1500 800,1700 C 1300,1900 1000,2300 900,2400" 
+            fill="none" 
+            stroke="url(#ribbonGrad)" 
+            stroke-width="70" 
+            stroke-linecap="round" 
+            filter="url(#blurGlow)"/>
+    </svg>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-logo-circle">UGM</div>
+      <span class="brand-title">HMGF UGM</span>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-item">Tentang Kami <span class="chevron-icon"><i class="fa-solid fa-chevron-down"></i></span></a></li>
+        <li><a href="#" class="nav-item">SEG UGM-SC <span class="chevron-icon"><i class="fa-solid fa-chevron-down"></i></span></a></li>
+        <li><a href="#" class="nav-item">Program <span class="chevron-icon"><i class="fa-solid fa-chevron-down"></i></span></a></li>
+        <li><a href="#" class="nav-item">Blog <span class="chevron-icon"><i class="fa-solid fa-chevron-down"></i></span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge-container">
+      <div class="hero-badge-inner">HIMPUNAN MAHASISWA</div>
+    </div>
+    
+    <h1 class="hero-main-title">GEOFISIKA</h1>
+    <h2 class="hero-subtitle">UNIVERSITAS GADJAH MADA</h2>
+    <p class="hero-tagline">"Tinggi Prestasi Tampak Membumi"</p>
+
+    <div class="hero-buttons">
+      <button class="btn-oval">Seputar HMGF</button>
+      <button class="btn-oval">SEG News</button>
+    </div>
+  </section>
+
+  <!-- Section 1: Seputar HMGF -->
+  <section class="content-section">
+    <div class="section-header">
+      <span class="text-sans-bold">Seputar</span>
+      <span class="text-serif-italic">
+        HMGF
+        <!-- Sparkle 4 Sudut -->
+        <svg class="sparkle-icon sparkle-top-right" viewBox="0 0 24 24">
+          <path d="M12 0 C12 7 17 12 24 12 C17 12 12 17 12 24 C12 17 7 12 0 12 C7 12 12 7 12 0 Z"/>
+        </svg>
+      </span>
+    </div>
+
+    <div class="glass-container">
+      <div class="cards-grid">
+        <!-- Card 1 -->
+        <div class="card-item">
+          <p class="card-quote">"From Self-Awareness to Influence: Building Effective Leaders"</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="card-item">
+          <p class="card-quote">"From Self-Awareness to Influence: Building Effective Leaders"</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="card-item">
+          <p class="card-quote">hai aja</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: SEG News -->
+  <section class="content-section">
+    <div class="section-header">
+      <span class="text-serif-italic">
+        <!-- Sparkle 4 Sudut -->
+        <svg class="sparkle-icon sparkle-top-left" viewBox="0 0 24 24">
+          <path d="M12 0 C12 7 17 12 24 12 C17 12 12 17 12 24 C12 17 7 12 0 12 C7 12 12 7 12 0 Z"/>
+        </svg>
+        SEG
+      </span>
+      <span class="text-sans-bold">News</span>
+    </div>
+
+    <div class="glass-container">
+      <div class="cards-grid">
+        <!-- Card 1 -->
+        <div class="card-item">
+          <p class="card-quote">"From Self-Awareness to Influence: Building Effective Leaders"</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="card-item">
+          <p class="card-quote">"From Self-Awareness to Influence: Building Effective Leaders"</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="card-item">
+          <p class="card-quote">hai aja</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <!-- Info HMGF -->
+      <div>
+        <div class="footer-brand-box">
+          <div class="brand-logo-circle">UGM</div>
+          <div>
+            <div class="footer-brand-name">HMGF</div>
+            <div class="footer-brand-sub">Himpunan Geofisika Universitas Gadjah Mada</div>
+          </div>
+        </div>
+        <p class="footer-address">
+          Bulaksumur A, Caturtunggal, Depok, Sleman, Daerah Istimewa Yogyakarta
+        </p>
+        <div class="social-icons-row">
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="social-btn"><i class="fa-solid fa-globe"></i></a>
+        </div>
+      </div>
+
+      <!-- Kolom Navigasi 1 -->
+      <div>
+        <h4 class="footer-column-title">Tentang Kami</h4>
+        <ul class="footer-links-list">
+          <li><a href="#">Profil</a></li>
+          <li><a href="#">Sejarah</a></li>
+          <li><a href="#">Kepengurusan</a></li>
+        </ul>
+      </div>
+
+      <!-- Kolom Navigasi 2 -->
+      <div>
+        <h4 class="footer-column-title">SEG UGM-SC</h4>
+        <ul class="footer-links-list">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Board Members</a></li>
+        </ul>
+      </div>
+
+      <!-- Kolom Navigasi 3 -->
+      <div>
+        <h4 class="footer-column-title">Program</h4>
+        <ul class="footer-links-list">
+          <li><a href="#">Seputar HMGF</a></li>
+          <li><a href="#">SEG News</a></li>
+        </ul>
+      </div>
+
+      <!-- Kolom Navigasi 4 -->
+      <div>
+        <h4 class="footer-column-title">Blog</h4>
+        <ul class="footer-links-list">
+          <li><a href="#">Geogallery</a></li>
+          <li><a href="#">Penelitian</a></li>
+          <li><a href="#">Geophysics Exploration</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright & Logo Kabinet -->
+    <div class="footer-bottom-bar">
+      <span class="cabinet-badge-icon">Q</span>
+      <span>Kabinet HMGF UGM 2026/2027</span>
+    </div>
+  </footer>
+
+</body>
+</html>
